@@ -15,12 +15,13 @@ import { useActiveSection, scrollToId } from './lib/hooks';
 import './App.css';
 
 const SECTION_IDS = ['home', 'about', 'resume', 'contact'];
+const NAV_OFFSET = 0.35;
 
 function App() {
   const [config, setConfig] = useState(null);
   const [theme, setTheme] = useState(getPreferredTheme());
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const active = useActiveSection(SECTION_IDS);
+  const active = useActiveSection(SECTION_IDS, NAV_OFFSET, Boolean(config));
 
   useEffect(() => {
     let alive = true;
@@ -91,7 +92,6 @@ function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenPalette={() => setPaletteOpen(true)}
-        resumeUrl={config ? config.resumeUrl : null}
       />
 
       <main id="main" className="site-main">
@@ -102,8 +102,8 @@ function App() {
           </div>
         ) : (
           <>
-            <Hero config={config} onNavigate={navigate} />
-            <About aboutMe={config.aboutMe} resumeUrl={config.resumeUrl} />
+            <Hero config={config} />
+            <About aboutMe={config.aboutMe} />
             <Resume
               experience={config.experience}
               education={config.education}
@@ -111,7 +111,7 @@ function App() {
               skills={config.skills}
               achievements={config.achievements}
             />
-            <Contact aboutMe={config.aboutMe} resumeUrl={config.resumeUrl} />
+            <Contact aboutMe={config.aboutMe} />
             <Footer aboutMe={config.aboutMe} />
           </>
         )}
@@ -123,7 +123,6 @@ function App() {
         onNavigate={navigate}
         onToggleTheme={toggleTheme}
         theme={theme}
-        resumeUrl={config && config.resumeUrl}
         aboutMe={(config && config.aboutMe) || {}}
       />
     </>

@@ -3,7 +3,7 @@ import Icon from '../../Icons';
 import { useReveal } from '../../lib/hooks';
 import './About.css';
 
-const About = ({ aboutMe = {}, resumeUrl }) => {
+const About = ({ aboutMe = {} }) => {
   const ref = useReveal();
 
   const facts = [
@@ -41,7 +41,8 @@ const About = ({ aboutMe = {}, resumeUrl }) => {
               <span className="mono">ship.it()</span>
             </div>
             <div className="about__tile about__tile--d">
-              <span className="about__mosaic-sig gradient-text">PSD</span>
+              <span className="about__tile-label mono">shipping</span>
+              <span className="about__mosaic-sig gradient-text">&#8594; users</span>
             </div>
           </figure>
 
@@ -71,17 +72,15 @@ const About = ({ aboutMe = {}, resumeUrl }) => {
               </ul>
             )}
 
-            {resumeUrl && (
+            {aboutMe.email && (
               <a
                 className="btn btn-primary about__cta"
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${aboutMe.email}`}
                 data-magnetic="0.2"
                 data-reveal
               >
-                <Icon name="download" />
-                <span>Download CV</span>
+                <Icon name="mail" />
+                <span>Say hello</span>
                 <span className="btn-shine" />
               </a>
             )}

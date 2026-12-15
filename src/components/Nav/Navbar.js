@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Icon from '../../Icons';
+import { isFinePointer } from '../../lib/hooks';
 import './Navbar.css';
 
 const LINKS = [
@@ -13,7 +14,7 @@ const LINKS = [
  * Floating "dock": morphs into a tiny pill once the hero scrolls away.
  * A shared indicator glides between links, dock-style magnification on hover.
  */
-const Navbar = ({ active, onNavigate, theme, onToggleTheme, onOpenPalette, resumeUrl }) => {
+const Navbar = ({ active, onNavigate, theme, onToggleTheme, onOpenPalette }) => {
   const [compact, setCompact] = useState(false);
   const [indicator, setIndicator] = useState({ left: 0, width: 0, visible: false });
   const listRef = useRef(null);
@@ -51,7 +52,7 @@ const Navbar = ({ active, onNavigate, theme, onToggleTheme, onOpenPalette, resum
 
   // Dock magnification: neighbours grow based on cursor distance.
   const onListMove = e => {
-    if (window.matchMedia('(hover: none)').matches) return;
+    if (!isFinePointer()) return;
     Object.values(linksRef.current).forEach(el => {
       if (!el) return;
       const r = el.getBoundingClientRect();
@@ -75,9 +76,8 @@ const Navbar = ({ active, onNavigate, theme, onToggleTheme, onOpenPalette, resum
           aria-label="Back to top"
           data-magnetic="0.2"
         >
-          <span className="nav__brand-mark" aria-hidden="true">
-            <span>&lt;/&gt;</span>
-          </span>
+          <span className="nav__brand-full" aria-hidden="true">&lt;/&gt;</span>
+          <span className="nav__brand-short" aria-hidden="true">PSD</span>
           <span className="nav__brand-name">Prakhar</span>
         </button>
 
@@ -116,10 +116,10 @@ const Navbar = ({ active, onNavigate, theme, onToggleTheme, onOpenPalette, resum
 
         <div className="nav__actions">
           <button
-            className="nav__icon-btn nav__palette"
+            className="nav__icon-btn nav__palette touchless"
             onClick={onOpenPalette}
             aria-label="Open command menu"
-            title="Command menu (⌘K)"
+            title="Command menu"
           >
             <Icon name="command" size="0.95em" />
             <kbd>⌘K</kbd>
@@ -128,22 +128,22 @@ const Navbar = ({ active, onNavigate, theme, onToggleTheme, onOpenPalette, resum
             className="nav__icon-btn"
             onClick={onToggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            title="Toggle theme (T)"
+            title="Toggle theme"
+            aria-pressed={theme === 'light'}
           >
             <span className="nav__theme-swap" key={theme}>
               <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
             </span>
           </button>
-          <a
-            className="nav__cv"
-            href={resumeUrl || '/PSD_CV.pdf'}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-magnetic="0.18"
-          >
-            <span>Résumé</span>
-            <Icon name="download" size="0.85em" />
-          </a>
+          <button
+              type="button"
+              className="nav__cta btn btn-primary"
+              data-magnetic="0.15"
+              onClick={() => onNavigate('contact')}
+            >
+              <span>Let&apos;s talk</span>
+              <Icon name="arrowUpRight" size="0.8em" />
+            </button>
         </div>
       </div>
     </header>

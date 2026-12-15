@@ -35,14 +35,12 @@ const useScrollSpy = ids => {
   return active;
 };
 
-const BlockHead = ({ icon, label, title, count }) => (
+const BlockHead = ({ icon, label, title }) => (
   <header className="resume-block__head" data-reveal>
     <span className="eyebrow">
       <Icon name={icon} /> {label}
     </span>
-    <h2 className="section-title">
-      {title} {count ? <sup className="resume-block__count">{String(count).padStart(2, '0')}</sup> : null}
-    </h2>
+    <h2 className="section-title">{title}</h2>
   </header>
 );
 
@@ -50,7 +48,7 @@ const Experience = ({ items = [] }) => {
   if (!items.length) return null;
   return (
     <div id="workExperience" className="resume-block">
-      <BlockHead icon="briefcase" label="Career" title="Where I've worked" count={items.length} />
+      <BlockHead icon="briefcase" label="Career" title="Where I've worked" />
       <ol className="timeline">
         {items.map((ex, i) => (
           <li key={`${ex.company}-${ex.date}-${i}`} className="timeline__item" data-reveal>
@@ -78,7 +76,7 @@ const Education = ({ items = [] }) => {
   if (!items.length) return null;
   return (
     <div id="education" className="resume-block">
-      <BlockHead icon="journal" label="Academics" title="Education" count={items.length} />
+      <BlockHead icon="journal" label="Academics" title="Education" />
       <ol className="timeline">
         {items.map((edu, i) => (
           <li key={`${edu.school}-${edu.date}-${i}`} className="timeline__item" data-reveal>
@@ -105,7 +103,7 @@ const Projects = ({ items = [] }) => {
   if (!items.length) return null;
   return (
     <div id="majorProjects" className="resume-block">
-      <BlockHead icon="code" label="Portfolio" title="Selected projects" count={items.length} />
+      <BlockHead icon="code" label="Portfolio" title="Selected projects" />
       <div className="projects">
         {items.map((pro, i) => {
           const url = pro.url || pro.link;
@@ -147,7 +145,7 @@ const Achievements = ({ items = [] }) => {
   if (!items.length) return null;
   return (
     <div id="achievements" className="resume-block">
-      <BlockHead icon="trophy" label="Milestones" title="Achievements" count={items.length} />
+      <BlockHead icon="trophy" label="Milestones" title="Achievements" />
       <ul className="awards">
         {items.map((ach, i) => (
           <li key={`${ach.date}-${i}`} className="award" data-reveal style={{ '--reveal-delay': `${i * 70}ms` }}>
@@ -173,7 +171,7 @@ const Resume = ({ experience = [], education = [], projects = [], skills = [], a
   });
   const ids = present.map(p => p.id);
   const active = useScrollSpy(ids.length ? ids : ['workExperience']);
-  const ref = useReveal([projects.length, experience.length, education.length, achievements.length]);
+  const ref = useReveal([projects.length, experience.length, education.length, achievements.length, skills.length]);
 
   if (!present.length) return null;
 
@@ -189,8 +187,8 @@ const Resume = ({ experience = [], education = [], projects = [], skills = [], a
 
         <div className="resume__layout">
           <aside className="resume__rail" aria-label="Résumé sections">
-            <nav className="rail">
-              <ol>
+            <nav className="rail" aria-label="Jump to résumé block">
+              <ul>
                 {present.map(group => (
                   <li key={group.id}>
                     <a
@@ -207,7 +205,7 @@ const Resume = ({ experience = [], education = [], projects = [], skills = [], a
                     </a>
                   </li>
                 ))}
-              </ol>
+              </ul>
             </nav>
           </aside>
 

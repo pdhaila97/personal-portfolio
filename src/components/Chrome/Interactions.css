@@ -77,6 +77,20 @@ html[data-theme='light'] .cursor-ring.is-view {
   opacity: 1;
 }
 
+/* Static, non-clickable cards get the size cue but no "clickable" affordances */
+.cursor-ring.is-view.is-plain {
+  background: transparent;
+  border-color: rgba(109, 99, 255, 0.35);
+}
+
+.cursor-ring.is-view.is-plain::after {
+  opacity: 0;
+}
+
+.cursor-ring.is-view.is-plain .cursor-ring__label {
+  opacity: 0;
+}
+
 .cursor-ring__label {
   font-family: var(--font-mono);
   font-size: 0.6rem;

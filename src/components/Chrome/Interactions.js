@@ -65,6 +65,7 @@ const Interactions = () => {
       if (textCard) {
         ring.classList.add('is-view');
         label.textContent = textCard.dataset.cursorLabel || 'view';
+        ring.classList.toggle('is-plain', textCard.dataset.cursor === 'view');
         return;
       }
       label.textContent = '';

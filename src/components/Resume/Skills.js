@@ -1,5 +1,6 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Icon from '../../Icons';
+import { observeReveals } from '../../lib/hooks';
 import './Skills.css';
 
 /** "React.js" → "RE" token, so the cards feel bespoke without extra assets. */
@@ -51,9 +52,14 @@ const SkillCard = ({ name, index }) => {
 };
 
 const Skills = ({ skills = [] }) => {
+  const ref = useRef(null);
+  // This block is code-split, so it mounts *after* the parent's observer ran.
+  useEffect(() => {
+    observeReveals(ref.current);
+  }, [skills.length]);
   if (!skills.length) return null;
   return (
-    <div id="skills" className="resume-block">
+    <div id="skills" className="resume-block" ref={ref}>
       <header className="resume-block__head" data-reveal>
         <span className="eyebrow">
           <Icon name="code" /> Toolkit

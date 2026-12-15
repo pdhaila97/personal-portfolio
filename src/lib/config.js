@@ -10,7 +10,6 @@ const envUrl =
 export const CONFIG_URL = `${envUrl.replace(/\/$/, '')}/config.json`;
 
 const FALLBACK = {
-  resumeUrl: '/PSD_CV.pdf',
   intro: { typewriter: ['Software Engineer', 'Full-Stack Developer', 'Problem Solver'] },
   aboutMe: {
     name: 'Prakhar Singh Dhaila',

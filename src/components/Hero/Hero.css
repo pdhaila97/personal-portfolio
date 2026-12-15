@@ -433,10 +433,10 @@
   }
   .hero__stage {
     order: 1;
-    min-height: 340px;
+    min-height: 0;
   }
   .hero__portrait-wrap {
-    width: min(64%, 290px);
+    width: min(52%, 220px);
   }
   .hero__cta,
   .hero__stats {
@@ -464,6 +464,16 @@
 @media (max-width: 480px) {
   .hero__float {
     display: none;
+  }
+  .hero__lead {
+    font-size: 0.97rem;
+  }
+  .hero__cta {
+    margin-top: 24px;
+  }
+  .hero__stats {
+    margin-top: 30px;
+    gap: 16px 26px;
   }
   .hero__stats {
     gap: 18px 28px;

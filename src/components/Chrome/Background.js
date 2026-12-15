@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import './Background.css';
-import { prefersReducedMotion } from '../../lib/hooks';
+import { prefersReducedMotion, isFinePointer } from '../../lib/hooks';
 
 /**
  * Ambient layers, all GPU-composited (transform/opacity only):
@@ -14,7 +14,7 @@ const Background = () => {
 
   // Soft glow that trails the cursor.
   useEffect(() => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined;
+    if (!isFinePointer()) return undefined;
     const el = glowRef.current;
     let x = window.innerWidth / 2;
     let y = window.innerHeight / 3;
@@ -43,7 +43,11 @@ const Background = () => {
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d', { alpha: true });
+    // Phones get a sparse, static-ish field; large screens get the full show.
+    const ctx = canvas.getContext && canvas.getContext('2d', { alpha: true });
+    if (!ctx) return undefined; // e.g. jsdom, or canvas blocked by the browser
+    const smallScreen = () =>
+      typeof window.matchMedia !== 'function' || window.innerWidth <= 700 || !isFinePointer();
     let w = 0;
     let h = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
@@ -58,7 +62,7 @@ const Background = () => {
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(70, Math.round((w * h) / 26000));
+      const count = smallScreen() ? 18 : Math.min(60, Math.round((w * h) / 26000));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -75,7 +79,7 @@ const Background = () => {
       const dark = isDark();
       const dot = dark ? 'rgba(190,190,255,' : 'rgba(70,60,160,';
       const link = dark ? '150,140,255,' : '90,80,200,';
-      const LINK = 130;
+      const LINK = w < 700 ? 100 : 130;
 
       for (let i = 0; i < nodes.length; i += 1) {
         const n = nodes[i];

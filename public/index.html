@@ -2,7 +2,8 @@
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.png" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/favicon.png" />
 
     <!-- Fonts: only the two families we actually use, swap-in so text paints instantly -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,16 +12,6 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     />
-    <script>
-      // Preload the hero portrait (hashed filename, so we inject it at runtime).
-      window.addEventListener('DOMContentLoaded', function () {
-        var p = document.createElement('link');
-        p.rel = 'preload';
-        p.as = 'image';
-        p.href = '/profile.jpg';
-        document.head.appendChild(p);
-      });
-    </script>
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#06070d" />
@@ -64,8 +55,8 @@
   <body>
     <noscript>
       <div style="padding:24px;font-family:system-ui">
-        Prakhar Singh Dhaila — Software Engineer. Please enable JavaScript to view the interactive portfolio, or
-        <a href="/PSD_CV.pdf">download the CV</a>.
+        Prakhar Singh Dhaila — Software Engineer. Please enable JavaScript to view this
+        interactive portfolio.
       </div>
     </noscript>
     <div id="root"></div>

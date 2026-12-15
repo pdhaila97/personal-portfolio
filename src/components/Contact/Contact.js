@@ -3,7 +3,7 @@ import Icon from '../../Icons';
 import { useReveal } from '../../lib/hooks';
 import './Contact.css';
 
-const Contact = ({ aboutMe = {}, resumeUrl }) => {
+const Contact = ({ aboutMe = {} }) => {
   const ref = useReveal();
   const [copied, setCopied] = useState(false);
   const email = aboutMe.email;
@@ -76,18 +76,6 @@ const Contact = ({ aboutMe = {}, resumeUrl }) => {
                 <span>{copied ? 'Copied!' : 'Copy email'}</span>
               </button>
             )}
-            {resumeUrl && (
-              <a
-                className="btn btn-ghost"
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-magnetic="0.16"
-              >
-                <Icon name="download" />
-                <span>Résumé</span>
-              </a>
-            )}
           </div>
 
           {email && (
@@ -126,7 +114,7 @@ const Contact = ({ aboutMe = {}, resumeUrl }) => {
             </ul>
           )}
 
-          <span className="contact__kbd mono" aria-hidden="true">
+          <span className="contact__kbd mono touchless" aria-hidden="true">
             press <kbd>E</kbd> anywhere for email · <kbd>⌘K</kbd> command menu
           </span>
         </div>

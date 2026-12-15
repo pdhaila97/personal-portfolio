@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Icon from '../../Icons';
 import './CommandPalette.css';
 
-const buildActions = ({ onNavigate, onToggleTheme, theme, resumeUrl, aboutMe }) => {
+const buildActions = ({ onNavigate, onToggleTheme, theme, aboutMe }) => {
   const copy = text => {
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(() => {});
   };
@@ -19,7 +19,6 @@ const buildActions = ({ onNavigate, onToggleTheme, theme, resumeUrl, aboutMe }) 
     { id: 'resume', label: 'Jump to Résumé', icon: 'journal', run: () => onNavigate('resume'), group: 'Navigate' },
     { id: 'contact', label: 'Jump to Contact', icon: 'mail', run: () => onNavigate('contact'), group: 'Navigate' },
     { id: 'theme', label: `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`, icon: theme === 'dark' ? 'sun' : 'moon', run: onToggleTheme, group: 'Appearance' },
-    resumeUrl && { id: 'cv', label: 'Download / open CV', icon: 'briefcase', run: () => window.open(resumeUrl, '_blank', 'noopener'), group: 'Actions' },
     email && { id: 'copy-email', label: `Copy email — ${email}`, icon: 'mail', run: () => copy(email), group: 'Actions' },
     email && { id: 'mailto', label: 'Email me', icon: 'arrowUpRight', run: () => window.open(`mailto:${email}`), group: 'Actions' },
     ...social.map(s => ({ ...s, icon: s.id, group: 'Links' })),
@@ -27,12 +26,12 @@ const buildActions = ({ onNavigate, onToggleTheme, theme, resumeUrl, aboutMe }) 
   ].filter(Boolean).filter(a => typeof a.label === 'string');
 };
 
-const CommandPalette = ({ open, onClose, onNavigate, onToggleTheme, theme, resumeUrl, aboutMe }) => {
+const CommandPalette = ({ open, onClose, onNavigate, onToggleTheme, theme, aboutMe }) => {
   const [query, setQuery] = useState('');
   const [cursor, setCursor] = useState(0);
   const actions = useMemo(
-    () => buildActions({ onNavigate: id => { onClose(); onNavigate(id); }, onToggleTheme, theme, resumeUrl, aboutMe }),
-    [theme, resumeUrl, aboutMe, onNavigate, onToggleTheme, onClose]
+    () => buildActions({ onNavigate: id => { onClose(); onNavigate(id); }, onToggleTheme, theme, aboutMe }),
+    [theme, aboutMe, onNavigate, onToggleTheme, onClose]
   );
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

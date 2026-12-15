@@ -20,7 +20,7 @@
   backdrop-filter: blur(12px);
 }
 
-.rail ol {
+.rail ul {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -97,15 +97,6 @@
 
 .resume-block__head .section-title {
   font-size: clamp(1.9rem, 4vw, 2.7rem);
-}
-
-.resume-block__count {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--accent-text);
-  margin-left: 6px;
-  letter-spacing: 0;
 }
 
 /* Shared card */
@@ -373,7 +364,7 @@
     border-radius: var(--radius-pill);
     -webkit-overflow-scrolling: touch;
   }
-  .rail ol {
+  .rail ul {
     flex-direction: row;
     gap: 2px;
   }
@@ -387,6 +378,44 @@
   }
   .resume__content {
     gap: 72px;
+  }
+}
+
+@media (max-width: 680px) {
+  .card {
+    padding: 18px;
+  }
+  .timeline__item {
+    padding-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .timeline,
+  .timeline::before,
+  .timeline__node {
+    display: none;
+  }
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-card,
+  .project-card p,
+  .project-card h3 {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .rail__link {
+    white-space: nowrap;
+    flex: none;
+  }
+  .rail__label,
+  .rail__link span {
+    white-space: nowrap;
+  }
+  .project-card {
+    min-height: 0;
+    padding: 18px;
   }
 }
 

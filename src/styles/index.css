@@ -104,6 +104,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  overscroll-behavior-y: none;
   transition: background-color 0.6s var(--ease), color 0.4s var(--ease);
 }
 
@@ -452,4 +453,82 @@ html[data-theme='light'] .spot::before {
     rgba(109, 99, 255, 0.12),
     transparent 62%
   );
+}
+
+/* ---------- Touch-first sizing + fluid feel ---------- */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Replace signals that can't work on touch (e.g. "press E") */
+@media (hover: none), (pointer: coarse) {
+  .touchless {
+    display: none !important;
+  }
+}
+
+/* Mobile browsers struggle with large blurred/fixed layers — dial it back */
+@media (max-width: 680px), (hover: none) {
+  .bg-aura {
+    filter: blur(40px);
+  }
+  .bg-noise,
+  .bg-canvas {
+    opacity: 0.6;
+  }
+  html[data-theme='light'] .bg-noise {
+    opacity: 0.22;
+  }
+  .glass,
+  .rail,
+  .nav__inner,
+  .card,
+  .contact__panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .card,
+  .contact__panel,
+  .rail {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  html[data-theme='light'] .card,
+  html[data-theme='light'] .contact__panel,
+  html[data-theme='light'] .rail {
+    background: rgba(255, 255, 255, 0.78);
+  }
+  .contact__glow {
+    animation: none;
+  }
+}
+
+/* Bottom breathing room for thumb reach on phones */
+@media (max-width: 680px) {
+  .section {
+    padding-block: 72px;
+  }
+  .footer {
+    padding-bottom: 20px;
+  }
+}
+
+/* Immediate theme-colored backdrop (no flash of unthemed white on slow connections) */
+html::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg);
+}
+
+/* The phone dock is shorter: keep sticky offsets tight to it */
+@media (max-width: 680px) {
+  :root {
+    --nav-h: 72px;
+  }
 }

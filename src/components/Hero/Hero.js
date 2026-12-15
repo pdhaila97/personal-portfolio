@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Icon from '../../Icons';
 import Profile from '../../Assets/Images/Profile.jpg';
-import { useCountUp, isFinePointer, prefersReducedMotion } from '../../lib/hooks';
+import { useCountUp, isFinePointer, prefersReducedMotion, scrollToId } from '../../lib/hooks';
 import './Hero.css';
 
 const Stat = ({ value, suffix, label }) => {
@@ -54,7 +54,7 @@ const yearsOfExperience = (experience = []) => {
   return span > 0 ? span : null;
 };
 
-const Hero = ({ config, onNavigate }) => {
+const Hero = ({ config }) => {
   const { aboutMe = {}, intro = {}, experience = [], skills = [] } = config;
   const [typed, setTyped] = useState('');
   const stageRef = useRef(null);
@@ -197,7 +197,7 @@ const Hero = ({ config, onNavigate }) => {
               data-magnetic="0.22"
               onClick={e => {
                 e.preventDefault();
-                onNavigate('contact');
+                scrollToId('contact');
               }}
             >
               <span>Let&apos;s talk</span>
@@ -208,7 +208,7 @@ const Hero = ({ config, onNavigate }) => {
               type="button"
               className="btn btn-ghost"
               data-magnetic="0.16"
-              onClick={() => onNavigate('resume')}
+              onClick={() => scrollToId('resume')}
             >
               <span>Explore my work</span>
               <Icon name="arrowDownRight" />
@@ -266,7 +266,7 @@ const Hero = ({ config, onNavigate }) => {
 
       <button
         className="hero__scroll"
-        onClick={() => onNavigate('about')}
+        onClick={() => scrollToId('about')}
         aria-label="Scroll to about section"
       >
         <span className="hero__scroll-mouse">

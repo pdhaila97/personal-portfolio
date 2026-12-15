@@ -1,23 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 
-export const prefersReducedMotion = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mq = query => (typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+  ? window.matchMedia(query)
+  : { matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
 
-export const isFinePointer = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia &&
-  window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+export const prefersReducedMotion = () => mq('(prefers-reduced-motion: reduce)').matches;
+
+export const isFinePointer = () => mq('(hover: hover) and (pointer: fine)').matches;
 
 /** Attach a single shared IntersectionObserver that toggles `.is-visible`. */
 let io;
 const revealObserver = () => {
   if (io) return io;
+  if (typeof IntersectionObserver === 'undefined') return { observe() {}, unobserve() {} };
   io = new IntersectionObserver(
     entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        } else if (entry.boundingClientRect.top < 0) {
+          // Already scrolled past (e.g. a lazy chunk mounting mid-viewport).
           entry.target.classList.add('is-visible');
           io.unobserve(entry.target);
         }
@@ -26,6 +29,16 @@ const revealObserver = () => {
     { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
   );
   return io;
+};
+
+/** Register any [data-reveal] elements inside `root` (used by lazy chunks too). */
+export const observeReveals = root => {
+  if (!root || typeof IntersectionObserver === 'undefined') return;
+  const nodes = root.matches('[data-reveal]')
+    ? [root, ...root.querySelectorAll('[data-reveal]')]
+    : Array.from(root.querySelectorAll('[data-reveal]'));
+  const observer = revealObserver();
+  nodes.forEach(n => observer.observe(n));
 };
 
 /** Reveal-on-scroll for a container's [data-reveal] descendants. */
@@ -67,24 +80,62 @@ export const useScrollY = () => {
   return y;
 };
 
-/** Which section id is currently in view. */
-export const useActiveSection = (ids, offset = 0.35) => {
+/** Which section id is currently in view (scroll-position based, deterministic). */
+export const NAV_OFFSET = 0.35;
+
+export const navHeight = () =>
+  parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'), 10) || 76;
+
+export const useActiveSection = (ids, offset = NAV_OFFSET) => {
   const [active, setActive] = useState(ids[0]);
+
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      entries => {
-        const visible = entries
-          .filter(e => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: `-${Math.round(offset * 100)}% 0px -${Math.round((1 - offset) * 100 - 10)}% 0px`, threshold: [0, 0.25, 0.5] }
-    );
-    const nodes = ids.map(id => document.getElementById(id)).filter(Boolean);
-    nodes.forEach(n => observer.observe(n));
-    return () => observer.disconnect();
+    let raf = 0;
+
+    const compute = () => {
+      raf = 0;
+      // The "current" section is the last one whose top has crossed the reading line.
+      // Sections must be queried in DOM order, never sorted by content height.
+      const nodes = ids.map(id => document.getElementById(id)).filter(Boolean);
+      const line = navHeight() + window.innerHeight * offset;
+      let current = ids[0];
+      let top0 = null;
+      nodes.forEach((el, index) => {
+        const top = el.getBoundingClientRect().top;
+        if (index === 0) top0 = top;
+        if (top <= line) current = ids[index];
+      });
+      // Safety: above the first section we are always "home".
+      if (top0 !== null && top0 > -1) current = ids[0];
+      // At the very bottom of the page, the last section wins even if it's short.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = ids[ids.length - 1];
+      }
+      setActive(current);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(compute);
+    };
+
+    // First measurement can land before fonts/images settle (or even mid-layout),
+    // so we measure now *and* again once the page has had a chance to stabilise.
+    compute();
+    const timers = [300, 900, 2000].map(delay => setTimeout(compute, delay));
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('load', compute);
+    document.fonts && document.fonts.ready && document.fonts.ready.then(compute);
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('load', compute);
+      cancelAnimationFrame(raf);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ids.join(','), offset]);
+  }, [ids.join('|'), offset]);
+
   return active;
 };
 
@@ -185,6 +236,6 @@ export const useRafLoop = (cb, enabled = true) => {
 export const scrollToId = id => {
   const el = document.getElementById(id);
   if (!el) return;
-  const top = el.getBoundingClientRect().top + window.scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'), 10) || 76) - 12;
+  const top = el.getBoundingClientRect().top + window.scrollY - navHeight() - 12;
   window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 };
