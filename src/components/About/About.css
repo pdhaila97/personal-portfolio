@@ -1,0 +1,212 @@
+.section-head {
+  max-width: 760px;
+  margin-bottom: clamp(36px, 6vw, 64px);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+/* ---------- Bento mosaic ---------- */
+.about__mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, minmax(120px, 1fr));
+  gap: 14px;
+  perspective: 900px;
+}
+
+.about__tile {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: transform 0.5s var(--ease-out), border-color 0.4s, background-color 0.4s;
+}
+
+.about__tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.about__tile--a {
+  grid-row: span 1;
+  background: linear-gradient(150deg, rgba(109, 99, 255, 0.2), var(--surface) 70%);
+}
+
+.about__tile--b {
+  background: var(--surface);
+  align-items: flex-start;
+}
+
+.about__tile--c {
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  color: var(--accent-2);
+  background: linear-gradient(150deg, rgba(34, 211, 238, 0.14), var(--surface) 70%);
+}
+
+.about__tile--d {
+  background: linear-gradient(150deg, rgba(244, 114, 182, 0.16), var(--surface) 70%);
+  justify-content: center;
+  align-items: center;
+}
+
+.about__tile-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-text);
+}
+
+.about__tile-code {
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 600;
+}
+
+.about__eq {
+  color: var(--accent-text);
+  margin: 0 2px;
+}
+
+.about__tile--b span {
+  font-size: 0.78rem;
+  color: var(--text-2);
+}
+
+.about__tile--b strong {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  letter-spacing: -0.02em;
+}
+
+.about__tile--c .mono {
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
+
+.about__mosaic-sig {
+  font-size: clamp(2.6rem, 6vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+/* ---------- Body ---------- */
+.about__text {
+  font-size: clamp(1.1rem, 1.9vw, 1.42rem);
+  line-height: 1.62;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.about__facts {
+  display: grid;
+  gap: 2px;
+  margin-top: 26px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.about__fact {
+  display: grid;
+  grid-template-columns: 34px 96px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: var(--surface);
+  font-size: 0.94rem;
+  transition: background-color 0.3s, padding-left 0.35s var(--ease-out);
+}
+
+.about__fact:hover {
+  background: var(--surface-2);
+  padding-left: 22px;
+}
+
+.about__fact + .about__fact {
+  border-top: 1px solid var(--border);
+}
+
+.about__fact-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--accent-text);
+  background: rgba(109, 99, 255, 0.12);
+  font-size: 0.85rem;
+}
+
+.about__fact-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.about__fact-value {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.about__fact-value.is-link {
+  position: relative;
+  width: fit-content;
+  color: var(--accent-text);
+}
+
+.about__fact-value.is-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.about__fact-value.is-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.about__cta {
+  margin-top: 28px;
+}
+
+@media (max-width: 900px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+  .about__mosaic {
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 520px) {
+  .about__fact {
+    grid-template-columns: 30px 1fr;
+  }
+  .about__fact-label {
+    display: none;
+  }
+}
