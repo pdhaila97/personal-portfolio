@@ -1,0 +1,102 @@
+script loaded
+chrome probe done, url=true
+waiting for ws open
+ws open
+-> Page.enable
+-> Runtime.enable
+-> Log.enable
+domains enabled
+-> Emulation.setDeviceMetricsOverride
+-> Emulation.setEmitTouchEventsForMouse
+navigating desktop
+-> Page.navigate
+navigated desktop
+-> Runtime.evaluate
+-> Runtime.evaluate
+
+== desktop 1440x900 ==
+{
+ "docW": 1440,
+ "scrollH": 8114,
+ "overflow": [
+  "div.bg-aura.bg-aura--1 →right:769",
+  "div.bg-aura.bg-aura--2 →right:1649",
+  "div.cursor-dot →right:-97",
+  "div.cursor-ring →right:-83",
+  "span.btn-shine →right:136",
+  "div.contact__glow →right:1491"
+ ],
+ "sections": [
+  "home",
+  "about",
+  "resume",
+  "contact",
+  "footer"
+ ],
+ "navH": 60,
+ "boot": false
+}
+-> Runtime.evaluate
+-> Page.captureScreenshot
+shot /Users/vaishali/.deepai-code/scratch/2026-12-15-take-pull-from-https-github-a2d48cae/.qa/desktop-about.png
+-> Runtime.evaluate
+-> Page.captureScreenshot
+shot /Users/vaishali/.deepai-code/scratch/2026-12-15-take-pull-from-https-github-a2d48cae/.qa/desktop-resume.png
+-> Runtime.evaluate
+-> Page.captureScreenshot
+shot /Users/vaishali/.deepai-code/scratch/2026-12-15-take-pull-from-https-github-a2d48cae/.qa/desktop-resume2.png
+-> Runtime.evaluate
+-> Page.captureScreenshot
+shot /Users/vaishali/.deepai-code/scratch/2026-12-15-take-pull-from-https-github-a2d48cae/.qa/desktop-contact.png
+-> Emulation.setDeviceMetricsOverride
+-> Emulation.setEmitTouchEventsForMouse
+navigating mobile
+-> Page.navigate
+navigated mobile
+-> Runtime.evaluate
+-> Runtime.evaluate
+
+== mobile 390x844 ==
+{
+ "docW": 390,
+ "scrollH": 9124,
+ "overflow": [
+  "div.bg →right:566",
+  "div.bg-aura.bg-aura--1 →right:440",
+  "div.bg-aura.bg-aura--2 →right:698",
+  "div.bg-grid →right:566",
+  "canvas.bg-canvas →right:566",
+  "div.bg-cursor-glow →right:495",
+  "div.bg-noise →right:566",
+  "div.scroll-progress →right:566",
+  "div.cursor-dot →right:-97",
+  "div.cursor-ring →right:-83",
+  "div.ripple-layer →right:566",
+  "header.nav →right:566"
+ ],
+ "sections": [
+  "home",
+  "about",
+  "resume",
+  "contact",
+  "footer"
+ ],
+ "navH": 60,
+ "boot": false
+}
+-> Runtime.evaluate
+-> Page.captureScreenshot
+shot /Users/vaishali/.deepai-code/scratch/2026-12-15-take-pull-from-https-github-a2d48cae/.qa/mobile-about.png
+-> Runtime.evaluate
+-> Page.captureScreenshot
+shot /Users/vaishali/.deepai-code/scratch/2026-12-15-take-pull-from-https-github-a2d48cae/.qa/mobile-resume.png
+-> Runtime.evaluate
+-> Page.captureScreenshot
+shot /Users/vaishali/.deepai-code/scratch/2026-12-15-take-pull-from-https-github-a2d48cae/.qa/mobile-resume2.png
+-> Runtime.evaluate
+-> Page.captureScreenshot
+shot /Users/vaishali/.deepai-code/scratch/2026-12-15-take-pull-from-https-github-a2d48cae/.qa/mobile-contact.png
+
+== console ==
+[log.warning] The resource http://localhost:4123/profile.jpg was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. http://localhost:4123/
+exit code 0

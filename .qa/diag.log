@@ -1,0 +1,134 @@
+
+== desktop ==
+{
+ "body": "Inter, ui-sans-serif, system-ui, -apple-",
+ "hero": {
+  "top": 0,
+  "h": 1184,
+  "opacity": "1"
+ },
+ "cta": {
+  "top": 903,
+  "h": 54,
+  "opacity": "1"
+ },
+ "stats": {
+  "top": 1001,
+  "h": 87,
+  "opacity": "1"
+ },
+ "about": {
+  "top": 1184,
+  "h": 1269,
+  "opacity": "1"
+ },
+ "resume": {
+  "top": 2454,
+  "h": 4245,
+  "opacity": "1"
+ },
+ "contact": {
+  "top": 6699,
+  "h": 1058,
+  "opacity": "1"
+ },
+ "aboutFacts": {
+  "top": 2037,
+  "h": 176,
+  "opacity": "1"
+ },
+ "resumeRail": {
+  "top": 2779,
+  "h": 277,
+  "opacity": "1"
+ },
+ "sections": [
+  "workExperience:2779",
+  "education:3597",
+  "majorProjects:4360",
+  "skills:5283",
+  "achievements:6074"
+ ],
+ "heroCopy": {
+  "top": 124,
+  "h": 964,
+  "opacity": "1"
+ }
+}
+hero parts: {"stage":{"t":376,"h":460},"portraitWrap":{"t":393,"h":426},"title":{"t":196,"h":298},"role":{"t":512,"h":44},"lead":{"t":574,"h":297},"status":{"t":124,"h":36},"ctaColor":"rgb(242, 243, 250)"}
+rail: ["Experience | Experience","Education | Education","Projects | Projects","Skills | Skills","Achievements | Achievements"]
+#home want=-20 got=0
+shot desktop-home @ -20 activeNav=Home
+#about want=1164 got=1164
+shot desktop-about @ 1164 activeNav=Home
+#resume want=2434 got=2434
+shot desktop-resume @ 2434 activeNav=Home
+#contact want=6679 got=6679
+shot desktop-contact @ 6679 activeNav=Home
+
+== mobile ==
+{
+ "body": "Inter, ui-sans-serif, system-ui, -apple-",
+ "hero": {
+  "top": 0,
+  "h": 1543,
+  "opacity": "1"
+ },
+ "cta": {
+  "top": 1199,
+  "h": 54,
+  "opacity": "1"
+ },
+ "stats": {
+  "top": 1298,
+  "h": 149,
+  "opacity": "1"
+ },
+ "about": {
+  "top": 1543,
+  "h": 1379,
+  "opacity": "1"
+ },
+ "resume": {
+  "top": 2921,
+  "h": 4911,
+  "opacity": "1"
+ },
+ "contact": {
+  "top": 7833,
+  "h": 890,
+  "opacity": "1"
+ },
+ "aboutFacts": {
+  "top": 2577,
+  "h": 176,
+  "opacity": "1"
+ },
+ "resumeRail": {
+  "top": 3122,
+  "h": 89,
+  "opacity": "1"
+ },
+ "sections": [
+  "workExperience:3235",
+  "education:4082",
+  "majorProjects:4878",
+  "skills:6128",
+  "achievements:7153"
+ ],
+ "heroCopy": {
+  "top": 492,
+  "h": 955,
+  "opacity": "1"
+ }
+}
+hero parts: {"stage":{"t":112,"h":340},"portraitWrap":{"t":152,"h":260},"title":{"t":588,"h":90},"role":{"t":702,"h":34},"lead":{"t":755,"h":413},"status":{"t":492,"h":36},"ctaColor":"rgb(242, 243, 250)"}
+rail: ["Experience | Experience","Education | Education","Projects | Projects","Skills | Skills","Achievements | Achievements"]
+#home want=-20 got=0
+shot mobile-home @ -20 activeNav=Home
+#about want=1523 got=1523
+shot mobile-about @ 1523 activeNav=Home
+#resume want=2901 got=2901
+shot mobile-resume @ 2901 activeNav=Home
+#contact want=7813 got=7813
+shot mobile-contact @ 7813 activeNav=Home

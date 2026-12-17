@@ -1,0 +1,13 @@
+loaded loaded:Inter400,Inter500,Inter600,Inter700,Inter800,JetBrains Mono400,JetBrains Mono500,JetBrains Mono600
+FONTREQ 351497 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+M
+FONTREQ 351700 https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2
+FONTREQ 351700 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwB
+DOMContentLoaded 230
+load 262
+evt:loadingdone 264
+fonts.loadingdone 264
+fonts.ready 264
+evt:loadingdone 1739
+fonts.loadingdone 1739
+evt:loadingdone 2382
+fonts.loadingdone 2382

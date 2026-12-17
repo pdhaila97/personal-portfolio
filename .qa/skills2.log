@@ -1,0 +1,5 @@
+rect={"x":474,"y":218.796875,"width":788,"height":678.40625,"top":218.796875,"right":1262,"bottom":897.203125,"left":474}
+cardsVisible=1/148 1/148 1/148 1/148
+gridStyle=148px 148px 148px 148px 148px | grid
+revealCls=skill-card is-visible || skill-card is-visible || skill-card is-visible
+blockRect={"x":474,"y":218.796875,"width":788,"height":678.40625,"top":218.796875,"right":1262,"bottom":897.203125,"left":474}

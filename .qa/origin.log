@@ -1,0 +1,9 @@
+initial=Home afterBackToTop=Home
+250ms:Home/900
+500ms:Home/900
+1000ms:Home/8114
+2000ms:Home/8114
+3000ms:Home/8114
+4500ms:Home/8114
+6000ms:Home/8114
+rafProbe=function scrollY=0

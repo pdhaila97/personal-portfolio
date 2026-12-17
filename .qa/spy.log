@@ -1,0 +1,4 @@
+0 cbs=5 hit=[] active=Home
+1200 cbs=6 hit=["DIV.section-head@100","FIGURE.about__mosaic@76","P.about__text@97"] active=Home
+2500 cbs=7 hit=["DIV.section-head@100","FIGURE.about__mosaic@76","P.about__text@97","DIV.section-head@100","HEADER.resume-block__head@100","LI.timeline__item@100","LI.timeline__item@100"] active=Home
+6700 cbs=8 hit=["DIV.section-head@100","FIGURE.about__mosaic@76","P.about__text@97","DIV.section-head@100","HEADER.resume-block__head@100","LI.timeline__item@100","LI.timeline__item@100","DIV.contact__panel@94","H2.section-title contact__title@100","P.section-lead contact__lead@100","DIV.contact__actions@100","UL.contact__channels@100"] active=Home
